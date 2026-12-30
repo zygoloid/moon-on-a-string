@@ -77,6 +77,7 @@ class Body { // one form of a creature
 export class Creature {
   // look: {hue:[r,g,b], size, lit}
   constructor(id, look = {}, q = .8) {
+    this.hang = id === 'echo' || /:(long|down):/.test(id); // hair that hangs streams out behind; bunches and puffs tip back
     this.id = id; this.look = look; this.group = new T.Group(); this.mat = creatureMat(0); const u = this.u = this.mat.userData.u; if (look.hue) u.uHue.value.fromArray(look.hue); u.uMoonlit.value = look.lit ? 1 : 0;
     this.def = defOf(id); if (this.def.glow) { const c = new T.Color(this.def.glow); this.glow = c; }
     this.bodies = {}; this.form = 'land'; this.want = 'land'; this.morph = 0; this.t = Math.random() * 100; this.phase = Math.random() * 6; this.v = 0; this.turn = 0; this.blink = 1 + Math.random() * 3; this.mood = 'idle'; this.moodT = 0; this.lookAt = null; this.hy = 0; this.hx = 0; this.act = null; this.q = q; this.fur = 0; this.air = 0; this.grown = look.grown ?? 1; this.sq = 0; this.sv = 0;
@@ -153,7 +154,7 @@ export class Creature {
       const w = this.act === 'wave', e0 = clamp(Math.min(this.at * 4.5, (this.ad - this.at) * 4.5), 0, 1), e = e0 * e0 * (3 - 2 * e0); for (const [s, m] of w ? [['R', -1]] : [['L', 1], ['R', -1]]) { const A = b['arm' + s], F = b['arm' + s + '2']; A.rotation.x = lerp(A.rotation.x, -.25, e); A.rotation.z = lerp(A.rotation.z, m * (w ? 1.75 : 2.3 + S(t * 12) * .15), e); F.rotation.x = lerp(F.rotation.x, 0, e); F.rotation.z = e * m * (w ? .95 + S(this.at * 11) * .42 : .3); }
       if (!w) b.root.position.y += Math.abs(S(t * 11)) * .2 * e; }
     b.armL.rotation.z -= SPLAY; b.armR.rotation.z += SPLAY;
-    b.root.position.y += Math.abs(S(ph)) * .045 * move * g; b.body.rotation.x = run * .22 * g + sw * 1.15 + gl * .5; if (b.head) b.head.rotation.x -= sw * .95 + gl * .35 + run * .12 * g; b.body.rotation.z = -this.turn * .05 * run; b.body.rotation.y = S(ph) * .1 * move * g; if (b.hood) b.hood.rotation.x = -run * .2 - gl * .3 + S(t * 9) * .05 * (run + gl); if (b.hair) b.hair.rotation.x = (run + gl) * -.25 + S(t * 8) * .06 * (run + gl);
+    b.root.position.y += Math.abs(S(ph)) * .045 * move * g; b.body.rotation.x = run * .22 * g + sw * 1.15 + gl * .5; if (b.head) b.head.rotation.x -= sw * .95 + gl * .35 + run * .12 * g; b.body.rotation.z = -this.turn * .05 * run; b.body.rotation.y = S(ph) * .1 * move * g; if (b.hood) b.hood.rotation.x = -run * .2 - gl * .3 + S(t * 9) * .05 * (run + gl); if (b.hair) b.hair.rotation.x = (run + gl) * (this.hang ? .3 : -.25) + S(t * 8) * .06 * (run + gl);
     if (this.mood === 'happy' && b.mouth) b.mouth.scale.set(1.35, 1.8, 1);
   }
   biped(b, dt, v, { ph, move, run, t }) { for (const [s, p] of [['L', 0], ['R', Math.PI]]) { const f = S(ph + p); b['legF' + s].rotation.x = -f * .8 * move; b['legF' + s + '2'].rotation.x = Math.max(0, C(ph + p)) * .9 * move; b['wing' + s].rotation.x = f * .7 * move + S(t * 1.3) * .06; b['wing' + s + '2'].rotation.x = -.5 * move; } b.root.position.y += Math.abs(S(ph)) * .05 * move; b.body.rotation.x = run * .3; this.tail(b, 2.4, .2, S(t) * .06); this.ears(b); }

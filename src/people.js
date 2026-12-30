@@ -1,7 +1,7 @@
 // People, built the same way as the creatures.
 import { MODELS } from './models.js';
 export const SKIN = ['#ffdcc0', '#f2c39c', '#d99a6c', '#b0713f', '#7a4a2a', '#54321f'];
-export const HAIR = { bob: 'Bob', short: 'Short', bunch: 'Bunches', curly: 'Curly', long: 'Plait', puff: 'Puffs' };
+export const HAIR = { bob: 'Bob', down: 'Long', short: 'Short', bunch: 'Bunches', curly: 'Curly', long: 'Plait', puff: 'Puffs' };
 export const HAIRC = ['#2a1d18', '#5a3620', '#a3622c', '#e0b04a', '#c8482a', '#e88ab8', '#4a7ac8'];
 const E = (b, p, r, c, o) => ({ t: 'e', b, p, r, c, ...o }), Cp = (b, a, z, r, c, o) => ({ t: 'c', b, a, z, r, c, ...o }), B = (b, p, r, c, o) => ({ t: 'ball', b, p, r, c, ...o }), Bx = (b, p, s, c, o) => ({ t: 'box', b, p, s, c, ...o });
 // o: skin, coat, coat2, boots, legs, hair, hairc, belly (roundness), old, tall, hat, beard, glasses, x
@@ -23,6 +23,8 @@ export function person(o) {
   const H = (p, r, x = {}) => E(x.b || 'head', p, r, hc, { k: .03, ...x }), st = o.hair;
   if (st !== 'none') P.push(H([0, hy + .055, -.03], [.198, .17, .185]), ...(o.fringe === 0 ? [] : [H([.07, hy + .13, .1], [.11, .05, .085], { rot: [.3, 0, -.3] }), H([-.08, hy + .13, .1], [.1, .048, .085], { rot: [.3, 0, .35] })]));
   if (st === 'bob') P.push(H([.15, hy - .05, -.02], [.06, .14, .11], { m: 1 }), H([0, hy - .06, -.11], [.16, .14, .09]));
+  // long and loose: down the back outside the hood, with a lock in front of each ear
+  if (st === 'down') P.push(H([.155, hy - .06, -.03], [.055, .16, .1], { m: 1 }), H([0, hy - .06, -.12], [.175, .16, .09]), Cp('hair', [.085, hy - .02, -.14], [.095, hy - .4, -.235], [.085, .06], hc, { m: 1, k: .04 }), Cp('hair', [0, hy - .02, -.16], [0, hy - .44, -.25], [.09, .06], hc, { k: .04 }));
   if (st === 'bunch') P.push(E('hair', [.22, hy + .02, -.05], [.07, .11, .07], hc, { m: 1, k: .02 }), B('hair', [.185, hy + .09, -.05], .03, '#ff7ab0', { m: 1, n: 6 }));
   if (st === 'curly') for (let i = 0; i < 16; i++) { const a = i * 2.4, y = 1 - i / 16 * 1.3, r = Math.sqrt(Math.max(.1, 1 - y * y)); if (Math.sin(a) * r > .55 && y < .55) continue; P.push(H([Math.cos(a) * r * .18, hy + .06 + y * .15, Math.sin(a) * r * .17 - .03], [.075, .07, .075], { k: .012 })); }
   if (st === 'long') P.push(Cp('hair', [0, hy, -.16], [0, hy - .3, -.2], [.07, .05], hc, { k: .02 }), B('hair', [0, hy - .31, -.2], .035, '#ffd23a', { n: 6 }), E('hair', [0, hy - .37, -.2], [.045, .06, .045], hc));

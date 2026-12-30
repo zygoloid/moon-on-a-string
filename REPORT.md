@@ -69,6 +69,9 @@ The world was too predictable, crossing open sea was dull, and there was little 
 ## Round 14: kelp
 - Kelp left by the tide lay flat at the height of its root, so on slopes it stuck out into the air. Each strand now follows the ground, or floats on the water where there is some.
 
+## Round 15: long hair
+- New "Long" hair, worn down. Hanging hair, the plait included, now streams out behind when running and gliding; the plait used to swing into her back.
+
 ## Measurements
 Processor slowed six times to stand in for an ordinary phone. A smooth 60 pictures a second allows 16.7 ms each. **Drawing is not included**: there was no graphics chip to measure.
 
