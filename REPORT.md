@@ -78,6 +78,9 @@ The world was too predictable, crossing open sea was dull, and there was little 
 ## Round 17: "look at that!"
 - When the game points something out (a new goal, a falling star, a rainbow, the whale, a bell coming free, a sniffed-out secret, a curious creature…) she and the camera turn to face it, then she carries on the way she was going. It waits for scenes and for busy hands, and gives way to any new push or drag. `G.attend` in `src/player.js`; `test/attend.js` checks it.
 
+## Round 18: the whale bus
+- Getting on meant gliding onto a small deck. Now she stops and waits when you come near, a "Hop on the bus" button lifts you up from the water, and landing from the air is forgiving. `test/bus.js` checks it.
+
 ## Measurements
 Processor slowed six times to stand in for an ordinary phone. A smooth 60 pictures a second allows 16.7 ms each. **Drawing is not included**: there was no graphics chip to measure.
 
