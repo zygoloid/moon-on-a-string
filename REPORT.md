@@ -75,6 +75,9 @@ The world was too predictable, crossing open sea was dull, and there was little 
 ## Round 16: turning on the spot
 - A small push of the left thumb (inside the inner ring) turns her without walking; past the ring she walks. Friends stay put while she turns, so she can look at them. `test/turn.js` checks it with touches.
 
+## Round 17: "look at that!"
+- When the game points something out (a new goal, a falling star, a rainbow, the whale, a bell coming free, a sniffed-out secret, a curious creature…) she and the camera turn to face it, then she carries on the way she was going. It waits for scenes and for busy hands, and gives way to any new push or drag. `G.attend` in `src/player.js`; `test/attend.js` checks it.
+
 ## Measurements
 Processor slowed six times to stand in for an ordinary phone. A smooth 60 pictures a second allows 16.7 ms each. **Drawing is not included**: there was no graphics chip to measure.
 
