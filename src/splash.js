@@ -1,6 +1,7 @@
 // The rules of a splash-off. No drawing here, so it can be played ten thousand times a second by the balance test.
 // The sea is a number from 0 to 6. A creature is in sea shape when the sea is at or above its line.
-// Your moves push the sea about. If the sea flips them before they act, their plan fizzles.
+// Your moves push the sea about. If the sea flips them before they act, their plan fizzles, in either direction. But whoever has just been
+// stopped holds on tight for one turn and cannot be stopped again: half of all pairings could otherwise be looped for ever (test/rules.mjs).
 import { SP, BEATS } from './data.js';
 export const TOP = 6;
 export function fighter(id, o = {}) { const beads = o.beads || 0, max = Math.round((o.puff ?? 30) + beads * 3); return { id, name: o.name || SP[id].name, sp: SP[id], max, puff: max, pow: (o.pow ?? 1) * (1 + beads * .05), best: beads >= 5, guard: 0, dazed: 0, wob: 0, steady: 0, out: false, ref: o.ref }; }
@@ -33,8 +34,8 @@ export function play(s, k) { // k: 0 or 1
   const ev = [], me = cur(s); s.fresh = false; act(s, ev, me, opp(s), moves(s)[k], 'me'); if (dead(s, ev)) return ev;
   const f = opp(s);
   if (!s.fresh) {
-    if (form(f, s.tide) !== s.plan.form && !s.plan.steady) { ev.push({ e: 'fizzle', who: 'foe', name: s.plan.m.n }); f.steady = 1; f.wob = 1; f.dazed = 0; }
-    else { f.steady = 0; act(s, ev, f, cur(s), s.plan.m, 'foe'); if (dead(s, ev)) return ev; }
+    const flipped = form(f, s.tide) !== s.plan.form; if (flipped && !s.plan.steady) { ev.push({ e: 'fizzle', who: 'foe', name: s.plan.m.n }); f.steady = 1; f.wob = 1; f.dazed = 0; }
+    else { if (flipped) ev.push({ e: 'held', who: 'foe', name: s.plan.m.n }); f.steady = 0; act(s, ev, f, cur(s), s.plan.m, 'foe'); if (dead(s, ev)) return ev; }
   }
   s.turn++; s.swapped = false; plan(s); ev.push({ e: 'plan' }); if (s.turn > 60) { s.over = 'win'; ev.push({ e: 'win' }); } return ev;
 }

@@ -81,6 +81,13 @@ The world was too predictable, crossing open sea was dull, and there was little 
 ## Round 18: the whale bus
 - Getting on meant gliding onto a small deck. Now she stops and waits when you come near, a "Hop on the bus" button lifts you up from the water, and landing from the air is forgiving. `test/bus.js` checks it.
 
+## Round 19: docks and splash-offs
+- Friends at the docks could flip many times a second: the dock counted as their floor when they swam under it, and where they stood depended on their shape. Swimmers now go underneath or stay alongside, walkers follow in her footsteps along a dock, and no friend can flip twice within 1.2 seconds. `test/flutter.js`.
+- A flipped opponent is immune for its next turn, but nothing said so, which made it look as if only some flips work. The rule has to stay: without it 488 of 1224 pairings can be locked for ever by going sea up, sea down. So now Juno explains it, the opponent says it is holding on, the buttons show it, and "Held on!" pops up. `test/rules.mjs`.
+- "takes 5 puff" is now "they lose 5 puff" or "you lose 5 puff".
+
+- The whale sometimes coasted past the edge of her waiting distance and left without you. Once she decides to wait, she now does.
+
 ## Measurements
 Processor slowed six times to stand in for an ordinary phone. A smooth 60 pictures a second allows 16.7 ms each. **Drawing is not included**: there was no graphics chip to measure.
 

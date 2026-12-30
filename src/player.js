@@ -51,7 +51,7 @@ export function update(dt) {
     if (me.on) { if (f < me.y - .55 && !(st.p && st.p === plat)) { me.on = false; me.vy = 0; } else { me.y = me.y < f ? Math.min(f, me.y + Math.max(9, v * 1.5) * dt + (st.p ? 1 : 0)) : ease(me.y, f, 22, dt); if (st.p) me.y = f; me.vy = 0; } }
     if (!me.on) { const hold = In.jump && !rd && me.vy < 1.2 && airT > .12 && S.q.kite; if (hold && !me.glide && me.y - Math.max(f, sea) > 1.1) { me.glide = true; A.S.wind(); } if (me.glide && !In.jump && G.busy !== 'swing') me.glide = false; if (me.glide) { let lift = G.updraft ? G.updraft(me.x, me.y, me.z) : 0; me.vy = ease(me.vy, lift || -1.5, lift ? 3 : 5, dt); } else me.vy -= (rd ? 17 : 16) * dt; me.vy = Math.max(me.vy, -22); me.y += me.vy * dt; if (me.y <= f) { me.y = f; if (me.vy < -5) { A.S.land(); puff('dust', me.x, f, me.z, 6); kid.bump(-2.4); rd && rd.bump(-2); } me.vy = 0; me.on = true; me.glide = false; G.boost = 0; } }
   }
-  plat = me.on ? st.p : null; if (plat) { platX = plat.x; platZ = plat.z; } me.f = f; if (me.y < th) me.y = th;
+  plat = me.plat = me.on ? st.p : null; if (plat) { platX = plat.x; platZ = plat.z; } me.f = f; if (me.y < th) me.y = th;
   me.still = v < .15 && !G.pulling && (me.on || me.swim) ? me.still + dt : 0; me.shallow = !me.swim && sea > me.y + .06;
   if ((me.on || me.swim) && v > 1) { stepT -= dt * v; if (stepT < 0) { stepT = rd ? 2.6 : me.swim ? 2.4 : 1.7; A.S.step(me.shallow || me.swim); if (me.shallow || me.swim) puff('drop', me.x, sea, me.z, rd ? 6 : 3); else if (rd || v > 5) puff('dust', me.x, me.y, me.z, 1); } } if (G.S) G.S.walked = (G.S.walked || 0) + v * dt;
   // body
