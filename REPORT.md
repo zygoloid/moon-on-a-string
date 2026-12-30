@@ -1,0 +1,89 @@
+# Reviews of the game, and what was done
+
+## Round 1: does it work from start to end?
+Found by playing the whole story with a robot player.
+- Captain Nobody could not be reached unless you guessed to let the sea out. The goal now says "It's below you! Let the sea out".
+- The game froze after the Dimming scene. Fixed.
+- Animals that come to you when you keep still never came if you were floating. Fixed; the tortoise and flamingo can now be befriended.
+
+## Round 2: does it look right?
+- Underwater was murky. Now it has sunbeams, ripples of light, and a bright surface overhead.
+- Team animals walked in front of the camera. They now walk beside you, and step out of sight when too close.
+- Signs on the map, item counts and hat pictures were cut off or overlapped. Fixed.
+- In the deep, ledges hid your legs. The camera now rises to see over bumps.
+- The bottom of the Dimming was bare, and it is the most important place in the story. It now has a ring of glowing mushrooms.
+
+## Round 3: is it still fun after a while?
+The world was too predictable, crossing open sea was dull, and there was little to do after the ending. Added:
+- Auntie, a whale the size of a house with a bus stop on her back. She goes round the islands.
+- Rain, rainbows whose end you can reach, and falling stars that grant a wish.
+- Three wishes from islanders each new day, for ever.
+- The Bobbin Cup: five splash-offs in a row, harder each time you win.
+
+## Round 4: speed and last checks
+- Riding could freeze for most of a second when an item picture was made. Those are now modelled in the background: worst frame 921 ms before, 17 ms after.
+- Snacks thrown for a team-mate were ignored if they rolled more than 7 m away. Now 16 m.
+- An unfinished favour stopped that person ever telling you their wish. Fixed.
+- The moon hid the words on the title page, and "takes 8" did not say 8 of what. Fixed.
+
+## Round 5: the first person to play it
+- They ran past the beach before choosing a starter, and Madame Frill offered a splash-off with friends they did not have. The game stopped on an empty blue screen. Now: a golden light and three small voices mark the beach, you are turned back if you wander off before you have a starter, nobody offers a splash-off until Captain Biscuit and Juno have shown you how, and if a splash-off ever fails you are put back in the world. Games already stuck mend themselves when opened. `test/wander.js` plays this way on purpose.
+- Clouds and sea broke into rectangles on a real phone. The pattern used decimals that graphics chips can round differently on each side of a line. It now uses whole numbers.
+- The kite jumped onto the moon. It now flies there and stays caught.
+- Also found: an empty white button at the start, and trees that could block the whole view. Fixed.
+
+## Round 6: the hill in the way
+- The game began facing a steep hill, with the beach hidden behind it. To a player that says "don't go this way", so they turned and went to the sea they could see. The light added in round 5 was hidden by the same hill; it had only been looked at from past the crest.
+- The hill is now an open slope with a footpath from your feet to the beach, no trees in the way, and the camera swoops down it to the starters before you begin.
+- Checked the later journeys for the same thing. A low rise hid Bobbin from the beach, so the light marks Bobbin too.
+
+## Round 7: docks, kite, and where did my friend go?
+- The docks in Bobbin were loose rafts that never met. They are now one joined network with landings at every bend, including a way to Pudge's stall. `test/docks.js` runs a ruler along all of them at several tides.
+- The kite could still jump if you tapped through the words at a middling speed, because its slow climb was fighting its fast one. Fixed.
+- When the sea rose quickly, friends sank to mid-water and were hard to find. They now leap out as they flip, wear a name label the first few times, and swim beside you at the surface.
+
+## Round 8: trees, chimneys and clipping
+- The hut had its chimney pot beside the chimney. Fixed.
+- Trees lost their trunks in the rough model (and the tall kind had a shredded one even close up). Trunks are now drawn as tubes in every version; `test/woods.js` checks them.
+- Trees were cut away as soon as the girl passed them. They now stay whole until they reach the lens, apart from a small soft window when they would hide her. Friends do the same.
+- Trees popped in because a fixed limit of 130 ran out in woods. Now there are three versions that melt into each other, and simple far trees out to 420 m that grow in. With a still camera the biggest change in any patch is 6 out of 255.
+
+## Round 9: arms, trunks and leaves
+- People's arms were modelled touching their clothes, so half of each arm was missing and a raised arm was a thin sliver. Arms are now modelled held away and lowered by the animation. Waving and cheering were redone with a bending elbow.
+- The moon's string now starts in the girl's hand; before, it started at a guessed point near her.
+- Trunks stopped short of the leaves on tall trees. They now go at least 0.7 m in (`test/woods.js` checks). The gaps at leaf edges showed sky; the inside of the foliage is now drawn, so nothing shows through.
+
+## Round 10: the glider
+- It stayed in the sky after use: its visibility was set to `undefined`, which three.js draws. It now folds away in about 0.1 s. It also failed to show when swinging in from the map; fixed.
+- It floated about a metre above her hands. It now hangs from a bar she holds. `test/glider.js` checks all of this.
+
+## Round 11: taps
+- One tap could open a choice and answer it, and quick tapping through words picked choices nobody had read. A tap now counts only if the finger went down on that same button, and choices cannot be pressed until they have been on screen for 0.38 s without tapping (at most 1.6 s). `test/taps.js` checks this with real touches.
+
+## Round 12: wishes
+- After any wish on a fallen star, all the buttons stayed hidden. Fixed, and the game now brings the controls back by itself whenever the player is free and nothing is open. `test/wish.js` checks both.
+
+## Round 13: the long walk
+- Only the first friend in the team had its walking counted, so the others stayed at "0.0". The whole team now walks, the notebook shows metres, and old saves get some of the distance back. `test/walk.js` checks it.
+
+## Round 14: kelp
+- Kelp left by the tide lay flat at the height of its root, so on slopes it stuck out into the air. Each strand now follows the ground, or floats on the water where there is some.
+
+## Measurements
+Processor slowed six times to stand in for an ordinary phone. A smooth 60 pictures a second allows 16.7 ms each. **Drawing is not included**: there was no graphics chip to measure.
+
+| Where | Typical | Worst 5% | Worst |
+|---|---|---|---|
+| Running at home | 6.7 ms | 11.7 ms | 22.6 ms |
+| Riding | 6.6 ms | 11.1 ms | 16.9 ms |
+| Tide rushing in | 7.3 ms | 12.2 ms | 20.3 ms |
+| Coral Rooms | 8.2 ms | 12.0 ms | 31.2 ms |
+| Village | 7.0 ms | 10.9 ms | 13.6 ms |
+
+## What has not been checked
+- It has not been on a real phone. Heat, battery and drawing speed are unknown. The game lowers its picture quality by itself if it runs slowly.
+- No person has played it. Whether the splash-offs are the right difficulty for her, and how long the story takes, are guesses until she tries.
+- Sound has not been listened to by a person.
+
+## Ideas for later
+- Photographs you can keep in the notebook. Two players on one phone in a splash-off. Decorating the rock pools. A second whale route to somewhere new.

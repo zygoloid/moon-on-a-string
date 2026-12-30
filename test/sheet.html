@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{margin:0;background:#cde}canvas{display:block}</style><canvas id=c></canvas><script type=module>
+import {T,U,sea} from '../src/gfx.js';import {Creature,meshStats} from '../src/creature.js';import {MODELS} from '../src/models.js';
+const q=new URLSearchParams(location.search),ids=(q.get('ids')||Object.keys(MODELS).join(',')).split(','),cols=+q.get('cols')||6,W=+q.get('w')||1200,ang=+(q.get('a')||.7),fur=+(q.get('fur')||0),cell=W/cols,forms=(q.get('f')||'land,sea').split(','),n=ids.length*forms.length,rows=Math.ceil(n/cols);
+const R=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});R.outputColorSpace=T.SRGBColorSpace;R.setSize(W,rows*cell);R.setClearColor('#bcd8e4');R.setScissorTest(true);U.uSea.value=-50;U.uWetTop.value=-60;U.uFog.value=0;U.uSun.value.set(.5,.8,.6).normalize();
+const L=new T.DirectionalLight('#fff4e0',2.6);L.position.copy(U.uSun.value);const H=new T.HemisphereLight('#cfe6ff','#8a7a60',1.5);const items=[];
+for(const id of ids)for(const f of forms){const s=new T.Scene();s.add(L.clone(),H.clone());const k=new Creature(id,{},+(q.get('q')||.8));k.setForm(f,true);k.body(f);k.setFur(fur);s.add(k.group);items.push({s,k,f})}
+window.step=(t,v=0,o={})=>{for(const i of items){for(let j=0;j<Math.max(1,Math.round(t*60));j++)i.k.update(1/60,{v:v*(i.k.def.h),...o,fly:o.fly&&i.f==='land'})}draw()};
+window.act=(a,d)=>items.forEach(i=>i.k.play(a,d));window.mood=m=>items.forEach(i=>i.k.mood=m);window.formTo=f=>items.forEach(i=>i.k.setForm(f));
+window.draw=()=>{const cam=new T.PerspectiveCamera(24,1,.1,50);items.forEach((it,i)=>{const b=it.k.body().box;if(!b)return;const k=it.k.body().k,cy=(b.y0+b.y1)/2*k,rad=Math.max((b.y1-b.y0),(b.z1-b.z0)*.85,b.x1*1.7)*k*.62,d=rad/Math.tan(12*Math.PI/180);cam.position.set(Math.sin(ang)*d,cy+d*.18,Math.cos(ang)*d);cam.lookAt(0,cy,0);cam.updateMatrixWorld();const x=i%cols*cell,y=(rows-1-Math.floor(i/cols))*cell;R.setViewport(x,y,cell,cell);R.setScissor(x,y,cell,cell);R.render(it.s,cam)})};
+window.ready=()=>items.every(i=>i.k.body().mesh)&&meshStats().waiting===0;
+</script>

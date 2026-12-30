@@ -1,0 +1,4 @@
+// tiny static server for tests: node test/serve.js [port]
+const http=require('http'),fs=require('fs'),path=require('path');const root=path.join(__dirname,'..');const M={'.html':'text/html','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.png':'image/png','.json':'application/json','.mp3':'audio/mpeg'};
+exports.start=(port=0)=>new Promise(r=>{const s=http.createServer((q,a)=>{const p=path.join(root,decodeURIComponent(q.url.split('?')[0]));fs.readFile(p.endsWith('/')?p+'index.html':p,(e,d)=>{if(e){a.writeHead(404);a.end();return}a.writeHead(200,{'content-type':M[path.extname(p)]||'text/html','cache-control':'no-store'});a.end(d)})});s.listen(port,()=>r({port:s.address().port,close:()=>s.close()}))});
+if(require.main===module)exports.start(+process.argv[2]||8080).then(s=>console.log('http://localhost:'+s.port));

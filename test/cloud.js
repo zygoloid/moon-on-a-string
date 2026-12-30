@@ -1,0 +1,11 @@
+// The save kept in a pretend claude.ai account: new phone, older account, silence, wiping.
+const L = require('./lib.js'), fs = require('fs'); const base = JSON.parse(fs.readFileSync(process.argv[2])); const at = (n, t) => { const s = structuredClone(base); s.t = t; s.friends[0].nm = n; return s; };
+const fake = (cloud, mode) => `window.PUTS=[];window.claude={use:async n=>n==='user'?{id:async()=>'me'}:{doc:p=>({get:async()=>{${mode === 'silent' ? 'await new Promise(()=>{})' : mode === 'cache' ? 'return{exists:false,metadata:{fromCache:true},data:()=>null}' : ''};return{exists:${!!cloud},metadata:{fromCache:false},data:()=>(${JSON.stringify(cloud && { save: JSON.stringify(cloud) })})}},set:async d=>{PUTS.push([p,d.save.length,(d.save.match(/"nm":"([^"]*)/)||[])[1]])}})}};`;
+const cases = {
+  'new phone, game in account': [null, at('Cloudy', 9e12), '', ['Carry on', 'New game'], 'Carry on', 'Cloudy', 1],
+  'account is newer': [at('Local', 1e12), at('Cloudy', 9e12), '', ['Carry on from your account', 'Carry on from this phone', 'New game'], 'Carry on from this phone', 'Local', 1],
+  'phone is newer': [at('Local', 9e12), at('Cloudy', 1e12), '', ['Carry on', 'New game'], 'Carry on', 'Local', 1],
+  'account never answers': [at('Local', 9e12), null, 'silent', ['Carry on', 'New game'], 'Carry on', 'Local', 0],
+  'only a cached answer': [at('Local', 9e12), null, 'cache', ['Carry on', 'New game'], 'Carry on', 'Local', 0],
+};
+(async () => { let bad = 0; await Promise.all(Object.entries(cases).map(async ([n, [loc, cl, mode, btn, tap, who, puts]]) => { const g = await L.open({ save: loc, q: 7, init: fake(cl, mode) }); await g.wait(600); const b = await g.ev(() => [...document.querySelectorAll('#title .btn')].map(x => x.textContent)); await g.p.click(`text="${tap}"`); await g.wait(4500); const r = await g.ev(() => ({ n: G.S.friends[0]?.nm, p: PUTS, l: JSON.parse(localStorage.getItem('moonstring-1') || 'null')?.friends[0]?.nm })); const ok = b.join() === btn.join() && r.n === who && (puts ? r.p.length > 0 && r.p.every(x => x[2] === who) : !r.p.length); if (!ok) bad++; console.log(ok ? 'ok  ' : 'BAD ', n, JSON.stringify(ok ? r.p.length : { b, r })); await g.close(); })); process.exitCode = bad ? 1 : 0; })();

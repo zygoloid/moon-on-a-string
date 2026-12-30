@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{margin:0}canvas{display:block}</style><canvas id=c></canvas><script type=module>
+import {T,U} from '../src/gfx.js';import * as TR from '../src/terrain.js';import * as SK from '../src/sky.js';import * as FL from '../src/flora.js';import {Creature} from '../src/creature.js';
+const R=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(innerWidth,innerHeight);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;
+const S=new T.Scene(),cam=new T.PerspectiveCamera(62,innerWidth/innerHeight,.3,1400);const L=new T.DirectionalLight('#fff',2),H=new T.HemisphereLight('#fff','#888',1);L.castShadow=true;L.shadow.mapSize.set(1024,1024);const sc=L.shadow.camera;sc.left=sc.bottom=-34;sc.right=sc.top=34;sc.near=1;sc.far=160;L.shadow.bias=-.0012;L.shadow.normalBias=.06;S.add(L,L.target,H);
+await TR.load('../world.png');TR.init(S);SK.init(S);FL.init(S);window.SK=SK;window.U=U;window.TR=TR;window.FL=FL;
+window.shot=(x,z,yaw,pitch,dist,tide,t=.4,near=.3,up=1.2)=>{U.uSea.value=tide;U.uWetTop.value=tide+1;SK.day.t=t;const y=Math.max(TR.height(x,z),tide-.8);const me=new T.Vector3(x,y,z);U.uMe.value.copy(me);for(let i=0;i<60&&TR.update(x,z,9);i++);FL.update(x,z,true);cam.position.set(x-Math.sin(yaw)*Math.cos(pitch)*dist,y+up+Math.sin(pitch)*dist,z-Math.cos(yaw)*Math.cos(pitch)*dist);cam.lookAt(x,y+up,z);SK.sky.snap=true;const md=new T.Vector3(Math.sin(yaw+.25),.55,Math.cos(yaw+.25)).normalize();SK.update(.016,cam,me,md,near,L,H);L.position.copy(me).addScaledVector(U.uSun.value,80);L.target.position.copy(me);R.render(S,cam);R.render(S,cam);return JSON.stringify(R.info.render)};
+window.ready=true;
+</script>

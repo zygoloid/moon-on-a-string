@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Moon on a String</title>
+<meta name="claude:search" content="Moon on a String is an open-world adventure game for phones. You have the moon on a string: pull it closer and the whole sea rises, let it go and the seabed is laid bare. Creatures called Flipkins are land animals until the water covers them, then they turn into their real sea namesakes. Befriend them, keep them in rock pools, and ring seven bells.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#16244a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preload" href="fonts/grandstander-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="c"></canvas>
+<div id="fx"></div>
+<div id="hud" class="off">
+  <button id="goal"><i id="needle"></i><span id="goalt"></span></button>
+  <div id="tr"><button id="bmenu" aria-label="Notebook"></button><button id="bmap" aria-label="Map"></button></div>
+  <div id="gauge"><div id="gw"></div><i id="gme"></i><i id="gline"></i><b id="gmoon"></b></div>
+  <div id="wtag"><b></b><span></span><i><u></u></i></div>
+  <div id="stick"><i></i></div>
+  <button id="act"></button>
+  <button id="skill"></button><button id="down"></button><button id="throw"></button><button id="kinds"></button><div id="tray"></div>
+  <button id="jump"></button>
+</div>
+<div id="show"></div>
+<div id="toasts"></div>
+<div id="over"></div>
+<div id="talk"></div>
+<div id="fade"></div>
+<div id="load"><div class="lmoon"></div><h1>Moon on a String</h1><p id="lp">Filling the sea</p><div class="lbar"><i id="lb"></i></div></div>
+<script type="module" src="src/main.js"></script>
+</body></html>
