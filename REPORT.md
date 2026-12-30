@@ -72,6 +72,9 @@ The world was too predictable, crossing open sea was dull, and there was little 
 ## Round 15: long hair
 - New "Long" hair, worn down. Hanging hair, the plait included, now streams out behind when running and gliding; the plait used to swing into her back.
 
+## Round 16: turning on the spot
+- A small push of the left thumb (inside the inner ring) turns her without walking; past the ring she walks. Friends stay put while she turns, so she can look at them. `test/turn.js` checks it with touches.
+
 ## Measurements
 Processor slowed six times to stand in for an ordinary phone. A smooth 60 pictures a second allows 16.7 ms each. **Drawing is not included**: there was no graphics chip to measure.
 
