@@ -7,7 +7,7 @@ function toGeo(m) { const g = new T.BufferGeometry(); g.setAttribute('position',
 export function warm(id, o = {}) { const k = id + JSON.stringify(o); if (cache[k]) return true; if (!going.has(k)) { going.add(k); shapeJob(id, o, m => { if (!cache[k]) cache[k] = m ? toGeo(m) : geo(id, o); }); } return false; } // made in the background: true once it is ready
 const going = new Set();
 export const sized = (id, o = {}) => LOW[id] && !o.res ? { ...o, res: LOW[id] } : o;
-const LOW = { snug: 17, bun: 13, jelly: 13, mound: 14, boulder: 17, dock: 14, landing: 14, poolrock: 17, boathouse: 18, stall: 20, chest: 20, raft: 14, bottle: 20, berg: 20 };
+const LOW = { snug: 17, bun: 13, jelly: 13, mound: 14, boulder: 17, dock: 14, landing: 14, poolrock: 17, boathouse: 18, stall: 20, chest: 20, raft: 14, bottle: 20, berg: 20, bench: 18, toadstool: 20, castle: 24, snowman: 20, scallop: 30, vent: 17, gamepost: 24, marsh: 14, telescope: 22 };
 export function make(id, o = {}) { o = sized(id, o); const m = new T.Mesh(geo(id, o), material()); m.castShadow = true; m.receiveShadow = true; return m; }
 export function putHat(c, hat) { // c: Creature
   if (c.hatMeshes) for (const h of c.hatMeshes) h.removeFromParent(); c.hatMeshes = []; if (!hat) return; for (const f of ['land', 'sea']) { const s = hatSpot(c.id, f), b = c.body(f).b.head; if (!s || !b) continue; const h = make(hat); h.position.set(...s.p); h.scale.setScalar(s.s * 1.05); h.receiveShadow = false; b.add(h); c.hatMeshes.push(h); }

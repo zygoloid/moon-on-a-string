@@ -1,0 +1,7 @@
+// How hard are the Big Snarls for the team you are likely to have when you meet them? node knots.mjs
+import * as S from '../src/splash.js'; import { SP, IDS, KNOTS } from '../src/data.js';
+const ids = IDS.filter(i => i !== 'moon' && i !== 'sun'), pick = a => a[Math.random() * a.length | 0], T = { kite: [3, 0, 0], kelp: [3, 1, 0], coral: [3, 1, 1], mirror: [4, 1, 2], stairs: [4, 2, 2], lost: [4, 2, 3], ember: [4, 3, 4], frost: [4, 3, 5], dim: [4, 4, 6] };
+const play = (kind, me, foe) => { const s = S.start(me, foe, 2 + (Math.random() * 3 | 0)); while (!s.over) { const b = kind === 'smart' ? S.best(s) : kind === 'kid' && Math.random() < .5 ? S.best(s, false) : [-1, Math.random() * 2 | 0]; if (b[0] >= 0) S.swap(s, b[0]); S.play(s, b[1]); } return [s.over === 'win', s.turn]; };
+const row = (n, mk) => { let o = n.padEnd(20); for (const k of ['smart', 'kid', 'random']) { let w = 0, t = 0; const N = 300; for (let i = 0; i < N; i++) { const r = play(k, ...mk()); w += r[0]; t += r[1]; } o += `${k} ${(w / N * 100).toFixed(0).padStart(3)}% in ${(t / N).toFixed(0).padStart(2)}   `; } console.log(o); };
+for (const n of [0, 3, 7]) row('little, ' + n + ' bells', () => [Array.from({ length: 3 }, () => S.fighter(pick(ids), { beads: n / 2 | 0 })), [S.fighter('snarl', { pow: .95 + n * .12, puff: 26 + n * 3 })]]);
+for (const k of KNOTS) { const [n, b, h] = T[k.reg]; row(k.id, () => [Array.from({ length: n }, () => S.fighter(pick(ids), { beads: b, hearts: h })), [S.fighter(k.id, { pow: k.pow, puff: k.hp })]]); }

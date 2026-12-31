@@ -24,6 +24,7 @@ Everything else comes from that. The world is one seamless map. Pull the string 
 - `src/wild.js`: wild ones, your team, throwing, making friends. `pools.js`: the rock pools.
 - `src/places.js`: houses, bells, people, hidden things. `story.js`: the story, favours, wishes, the cup.
 - `src/wonders.js`: Auntie the whale, rain, rainbows, falling stars.
+- `src/snarl.js`, `tangle.js`: Snarls in the world, and what they look like. `toys.js`: things to play with. `games.js`: the four little games.
 - `src/save.js`: saving on the phone, and in the player's account if the page has one.
 - `src/ui.js`, `input.js`, `player.js`, `audio.js`, `fx.js`, `portrait.js`, `main.js`: the rest.
 

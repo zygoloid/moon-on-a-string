@@ -92,7 +92,16 @@ The world was too predictable, crossing open sea was dull, and there was little 
 - Once aboard, "Steer the whale" hands her to the walking thumb. She feels for deep water ahead, slides round obstacles and says when it is too shallow; raising the sea opens new ways. Let go and she waits, or finds her own way back. After one ride, the map has "Call the whale bus". `test/steer.js`.
 - The deck used to dip under when the sea rose fast, and her back came up through the planks. Both fixed.
 
+## Round 21: things to defeat, things to play with
+- **Health** replaces "puff" everywhere, with numbers in the bars. 23 of the creatures now have a move that heals them or makes them stronger for the rest of the splash-off (15% a time, up to three times), and each starter has one. `test/balance.mjs`, `test/rules.mjs`: still no way to be locked out.
+- **Snarls** can be defeated. They are knots of the moon's string, not animals, so nobody cuddly gets beaten. Little ones wander once a bell has rung; nine Big Snarls, named after real knots, give every friend +2 health. They lose more health in the sea. `test/knots.mjs`: a careful player always wins, one tapping at random wins 85% or more.
+- **Four games** with yellow signs: Moon Hoops, Copycat Song, Bun Drop, Hide-and-Seek. **Toys**: bouncing mushrooms, beach balls friends kick back, sandcastles, snowmen, singing shells, blowholes, a telescope, marshmallows.
+- **Sitting down**, on benches and on the whale. `test/play.js` covers all of this.
+- Found on the way: the whale jumped up to seven metres when she rejoined her route, now smooth; a Snarl's introduction could cut into a race; shapes for the new things are made in the background.
+
 ## Measurements
+The table is from an earlier round and a busier test machine. In round 21 a run on the same settings had a typical time of 1.1 to 1.6 ms and a worst of 17.0 ms. The first Snarl's shape takes about 150 ms, so it is made while loading; a Big Snarl's takes about 60 ms, once.
+
 Processor slowed six times to stand in for an ordinary phone. A smooth 60 pictures a second allows 16.7 ms each. **Drawing is not included**: there was no graphics chip to measure.
 
 | Where | Typical | Worst 5% | Worst |
