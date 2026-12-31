@@ -88,6 +88,10 @@ The world was too predictable, crossing open sea was dull, and there was little 
 
 - The whale sometimes coasted past the edge of her waiting distance and left without you. Once she decides to wait, she now does.
 
+## Round 20: steering the whale
+- Once aboard, "Steer the whale" hands her to the walking thumb. She feels for deep water ahead, slides round obstacles and says when it is too shallow; raising the sea opens new ways. Let go and she waits, or finds her own way back. After one ride, the map has "Call the whale bus". `test/steer.js`.
+- The deck used to dip under when the sea rose fast, and her back came up through the planks. Both fixed.
+
 ## Measurements
 Processor slowed six times to stand in for an ordinary phone. A smooth 60 pictures a second allows 16.7 ms each. **Drawing is not included**: there was no graphics chip to measure.
 
