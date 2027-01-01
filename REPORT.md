@@ -92,6 +92,13 @@ The world was too predictable, crossing open sea was dull, and there was little 
 - Once aboard, "Steer the whale" hands her to the walking thumb. She feels for deep water ahead, slides round obstacles and says when it is too shallow; raising the sea opens new ways. Let go and she waits, or finds her own way back. After one ride, the map has "Call the whale bus". `test/steer.js`.
 - The deck used to dip under when the sea rose fast, and her back came up through the planks. Both fixed.
 
+## Round 23: the whale as strong as she was, finding friends, hats
+- The whale keeps her 320 health and her GREAT WAVE when she joins. In 300 simulated battles each, she won every kind of fight, using about 50 to 170 health in a big one, so she manages two or three before she needs a rest. Teams of four without her already won 90% or more.
+- Guide: every animal, met or not, has "Where to look" and "Help me find one". An elephant appeared within 2 seconds of arriving in the right place, five times out of five.
+- Hats can be put on from the Bag, and come first on the You page.
+- Fixed: the first full-size ride after opening the game threw her to the edge of the world.
+- `test/extras.js` covers all of this (22 checks).
+
 ## Round 22: battle the whale
 - New: a boss battle with Auntie, started by swimming up beside her. If you win she joins the team, floats beside you on land, and grows to full size when ridden in deep water.
 - Difficulty, 400 simulated battles each. Careful player: halfway through the story 61%, whole story 80%, best possible team 95%. Casual player: 5%, 9%, 43%. Tapping at random: 1%, 2%, 15%.

@@ -35,3 +35,7 @@ There is no build step. `node test/serve.js` serves the folder; the tests start 
 - Deep Breath is always followed by GREAT WAVE. A flip fizzles it; dazzling halves it. At half health she gets stronger and breathes in at once.
 - Her strength is fixed and she says so in words: nothing is made easier behind the player's back. Each loss gives a new tip. `node test/whale.mjs` shows how often different teams win.
 - There is only ever one Auntie. While she is in your team the big one is hidden (`G.whaleOut` is set when she has grown); while she rests in a pool the bus runs as before.
+- As a friend she has the boss's 320 health and all three moves, GREAT WAVE included. What keeps that fair: her health does not refill after a splash-off (`f.tired`, `rest()` and `treat()` in wild.js). It comes back at .4 a second on land, 1.5 in the sea or the pools, and 60 for a kelp crisp. Under 30 she sits the next one out, unless she is alone.
+
+## Looking for one kind
+- `S.seek` is the kind she asked to find. `wanted()` makes it likelier to appear where it lives, at the right time of day; `seekGoal()` takes over the arrow until one is befriended or she presses Stop.

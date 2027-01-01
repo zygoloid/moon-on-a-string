@@ -143,3 +143,7 @@ canvas.wt{animation:wt 1.1s ease-in-out infinite alternate}@keyframes wt{from{op
 @media (max-height:640px){.sbar{padding:7px 11px 8px}.sbar b{font-size:15px;gap:5px}#sint{font-size:14px;padding:7px 11px 6px;line-height:1.22}#sint b{font-size:15px}}
 
 #sint.wave{background:var(--coral);animation:wv .5s infinite alternate}@keyframes wv{to{transform:scale(1.05)}}
+#smv.three{gap:7px}#smv.three button{font-size:16px;padding:12px 5px 10px;line-height:1.15}#smv.three .ef{font-size:13.5px}
+.hpb{height:16px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 8px}.hpb i{display:block;height:100%;border-radius:9px;background:#3aa655}
+.pin.seek{z-index:2;width:56px;height:56px;margin:-28px 0 0 -28px;padding:6px}.pin.seek i{width:44px;height:44px;padding:2px;background:#fffaf0;border:3px solid var(--sun);overflow:hidden}.pin.seek canvas{width:100%;height:100%}
+#smv.three .bd{font-size:12px;padding-left:7px;padding-right:7px;white-space:nowrap}

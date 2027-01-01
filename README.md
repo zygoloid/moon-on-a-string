@@ -7,3 +7,5 @@ Play it by serving this folder (`node test/serve.js`). There is nothing to build
 
 **Also in there:** Snarls to defeat, four little games with yellow signs, toys to bounce on, kick and build, and a whale to steer, sit on, or battle. Beat her and she joins your team: small beside you, full size when you ride.
 See `DESIGN.md` for how it fits together and `REPORT.md` for what was found weak and what was done about it.
+
+**Looking for somebody?** Tap an animal in the Guide, then "Help me find one": the map and the arrow show where it lives, and it turns up more often there. **Hats** are in the Bag, and at the top of the You page.
