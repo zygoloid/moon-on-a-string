@@ -88,8 +88,9 @@ export class Creature {
   }
   preload() { this.body('land'); this.body('sea'); return this; }
   ready() { return !!this.body().mesh; }
-  fit(form) { const b = this.bodies[form]; if (!b || !b.box) return; const d = this.def, sz = this.szs?.[form] || this.look.size || 1, k = form === 'land' ? d.h / (b.box.y1 - Math.max(0, b.box.y0)) : d.sl / (b.box.z1 - b.box.z0); b.k = k * sz; b.group.scale.setScalar(b.k); this.top = form === this.form ? (form === 'land' ? b.box.y1 * b.k : b.box.y1 * b.k) : this.top; }
-  height() { const b = this.bodies[this.form]; return b && b.box ? b.box.y1 * b.k : .6; }
+  fit(form) { const b = this.bodies[form]; if (!b || !b.box) return; const d = this.def, sz = this.szs?.[d.hover ? 'sea' : form] || this.look.size || 1, k = form === 'land' && !d.hover ? d.h / (b.box.y1 - Math.max(0, b.box.y0)) : d.sl / (b.box.z1 - b.box.z0); b.k = k * sz; b.group.scale.setScalar(b.k); this.top = form === this.form ? (form === 'land' ? b.box.y1 * b.k : b.box.y1 * b.k) : this.top; }
+  height() { const b = this.bodies[this.form]; return b && b.box ? b.box.y1 * b.k + this.up(b) : .6; }
+  up(b) { return this.def.hover && b.form === 'land' && !this.flat ? .36 + .21 * b.k : 0; } // a sky whale floats, with her tummy just clear of the grass
   length() { const b = this.bodies[this.form]; return b && b.box ? (b.box.z1 - b.box.z0) * b.k : .8; }
   setForm(f, now) { if (f === this.want) return false; this.want = f; this.body(f); if (now) { this.form = f; this.morph = 0; } return true; }
   setFur(n) { this.fur = n; for (const f in this.bodies) this.bodies[f].furry(n); }
@@ -103,7 +104,7 @@ export class Creature {
     for (const f in this.bodies) this.bodies[f].group.visible = f === this.form;
     const B = this.body(); if (!B.mesh) return; const e = this.morph, m = e * e * (3 - 2 * e); u.uMorph.value = m > .001 ? m : 0; u.uR.value = B.mr; u.uC.value.set(0, B.mc, 0); u.uSkinWet.value = this.form === 'sea' ? 1 : 0; u.uFlash.value = Math.max(0, u.uFlash.value - dt * 4);
     if (this.glow) { const g = (.12 + .5 * U.uNight.value) * (.8 + .2 * S(this.t * 2)) * (this.id === 'moon' || this.id === 'sun' ? .6 : 1); u.uGlow.value.set(this.glow.r * g, this.glow.g * g, this.glow.b * g); } else if (this.look.lit) { const g = .10 + .25 * U.uNight.value; u.uGlow.value.set(g * .5, g * .7, g); }
-    const sq = this.sq; B.group.scale.set(B.k * (1 - sq * .5), B.k * (1 + sq), B.k * (1 - sq * .5));
+    const sq = this.sq; B.group.scale.set(B.k * (1 - sq * .5), B.k * (1 + sq), B.k * (1 - sq * .5)); if (this.def.hover) B.group.position.y = this.up(B) * (1 + .1 * S(this.t * 1.3));
     if (o.far && ((this.skip = (this.skip || 0) + 1) % 3)) return;
     this.pose(B, dt, v, o);
   }

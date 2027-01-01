@@ -141,3 +141,5 @@ canvas.wt{animation:wt 1.1s ease-in-out infinite alternate}@keyframes wt{from{op
 .gm .four{grid-template-columns:repeat(2,minmax(0,1fr));margin-left:auto;margin-right:auto}.gm .four button{width:100%;min-width:0;box-sizing:border-box}
 .pin.snarl{z-index:2}.pin.snarl i{width:23px;height:23px;margin:1.5px}.pin.game{z-index:0}.pin.game i{width:13px;height:13px;margin:6.5px;padding:0}.pin.game svg{display:none}
 @media (max-height:640px){.sbar{padding:7px 11px 8px}.sbar b{font-size:15px;gap:5px}#sint{font-size:14px;padding:7px 11px 6px;line-height:1.22}#sint b{font-size:15px}}
+
+#sint.wave{background:var(--coral);animation:wv .5s infinite alternate}@keyframes wv{to{transform:scale(1.05)}}

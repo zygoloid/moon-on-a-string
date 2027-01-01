@@ -92,6 +92,12 @@ The world was too predictable, crossing open sea was dull, and there was little 
 - Once aboard, "Steer the whale" hands her to the walking thumb. She feels for deep water ahead, slides round obstacles and says when it is too shallow; raising the sea opens new ways. Let go and she waits, or finds her own way back. After one ride, the map has "Call the whale bus". `test/steer.js`.
 - The deck used to dip under when the sea rose fast, and her back came up through the planks. Both fixed.
 
+## Round 22: battle the whale
+- New: a boss battle with Auntie, started by swimming up beside her. If you win she joins the team, floats beside you on land, and grows to full size when ridden in deep water.
+- Difficulty, 400 simulated battles each. Careful player: halfway through the story 61%, whole story 80%, best possible team 95%. Casual player: 5%, 9%, 43%. Tapping at random: 1%, 2%, 15%.
+- The first version knocked out a friend with every ordinary slap. Her hits are now weaker and her health higher (320), and the wave no longer wears out a fresh friend who dazzles her first.
+- `test/whale.js` plays the whole thing (29 checks, two phone sizes). `test/whale.mjs` is the difficulty table.
+
 ## Round 21: things to defeat, things to play with
 - **Health** replaces "puff" everywhere, with numbers in the bars. 23 of the creatures now have a move that heals them or makes them stronger for the rest of the splash-off (15% a time, up to three times), and each starter has one. `test/balance.mjs`, `test/rules.mjs`: still no way to be locked out.
 - **Snarls** can be defeated. They are knots of the moon's string, not animals, so nobody cuddly gets beaten. Little ones wander once a bell has rung; nine Big Snarls, named after real knots, give every friend +2 health. They lose more health in the sea. `test/knots.mjs`: a careful player always wins, one tapping at random wins 85% or more.

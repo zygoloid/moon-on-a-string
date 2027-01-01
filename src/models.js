@@ -353,5 +353,6 @@ M.sun = {
   sea: () => mola({ c: '#ffcf4a', f: '#ff9a3a', f2: '#ffe9a0', iris: '#d0501c', s: '#ffe79a', b: '#fff0b0', m: '#e08a2a' }),
 };
 // ---------- not a Flipkin: Auntie, who is the size of a street ----------
-{ const f = () => fish({ rig: 'whale', c: '#3f6f8e', L: .95, r: [.17, .155], hw: 1.02, hh: .98, er: .02, eye: [.158, -.03, .31], iris: '#2a1a14', sn: [.02, .115, -.02, -.03], my: .055, mr: [.12, .03, .07], mc: '#e6eef0', fc: '#35607c', f2: '#dfeaf0', fin: { t: [.13, .15, 1], flat: 1, p: [.34, .06] }, coat: { belly: '#eef4f4', by: .3, sp: [{ c: '#86aec2', f: 5, r: .22, mask: p => p[1] > .06 ? .7 : 0 }] } }); M.auntie = { h: 5, sl: 17, land: f, sea: f }; }
+/* Auntie, twice: as big as a bus, and as the small one who walks (well, floats) with you. Her land shape is a whale for the sky */
+{ const f = (c = '#3f6f8e', c2 = '#86aec2', fc = '#35607c') => () => fish({ rig: 'whale', c, L: .95, r: [.17, .155], hw: 1.02, hh: .98, er: .02, eye: [.158, -.03, .31], iris: '#2a1a14', sn: [.02, .115, -.02, -.03], my: .055, mr: [.12, .03, .07], mc: '#e6eef0', fc, f2: '#dfeaf0', fin: { t: [.13, .15, 1], flat: 1, p: [.34, .06] }, coat: { belly: '#eef4f4', by: .3, sp: [{ c: c2, f: 5, r: .22, mask: p => p[1] > .06 ? .7 : 0 }] } }); const sky = f('#8fbfe6', '#ffffff', '#7aaedb'); M.auntie = { h: 5, sl: 17, land: sky, sea: f(), hover: 1 }; M.whale = { h: .9, sl: 1.7, land: sky, sea: f(), hover: 1 }; }
 export { M as MODELS, coat };

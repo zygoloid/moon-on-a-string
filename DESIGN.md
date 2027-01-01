@@ -23,9 +23,15 @@ Everything else comes from that. The world is one seamless map. Pull the string 
 - `src/splash.js` (rules), `show.js` (what you see): splash-offs, the friendly contests.
 - `src/wild.js`: wild ones, your team, throwing, making friends. `pools.js`: the rock pools.
 - `src/places.js`: houses, bells, people, hidden things. `story.js`: the story, favours, wishes, the cup.
-- `src/wonders.js`: Auntie the whale, rain, rainbows, falling stars.
+- `src/wonders.js`: Auntie the whale (bus, boss battle, and the friend who grows when ridden), rain, rainbows, falling stars.
 - `src/snarl.js`, `tangle.js`: Snarls in the world, and what they look like. `toys.js`: things to play with. `games.js`: the four little games.
 - `src/save.js`: saving on the phone, and in the player's account if the page has one.
 - `src/ui.js`, `input.js`, `player.js`, `audio.js`, `fx.js`, `portrait.js`, `main.js`: the rest.
 
 There is no build step. `node test/serve.js` serves the folder; the tests start their own server.
+
+## Auntie as a boss and a friend
+- She is a Flipkin whose two shapes are both whales: sea whale (Showy) and sky whale (Bold), flipping at line 3. `SP.auntie` is the boss with three plans to a shape, `SP.whale` the friend with two moves. Neither is in `IDS`, so they stay out of the guidebook and the wild.
+- Deep Breath is always followed by GREAT WAVE. A flip fizzles it; dazzling halves it. At half health she gets stronger and breathes in at once.
+- Her strength is fixed and she says so in words: nothing is made easier behind the player's back. Each loss gives a new tip. `node test/whale.mjs` shows how often different teams win.
+- There is only ever one Auntie. While she is in your team the big one is hidden (`G.whaleOut` is set when she has grown); while she rests in a pool the bus runs as before.
